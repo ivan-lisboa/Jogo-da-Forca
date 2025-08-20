@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Jogo da Forca - Desafie-se!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-background">
+        <div class="container">
+            <header class="game-header">
+                <h1><i class="fas fa-gamepad"></i> Jogo da Forca</h1>
+                <p class="subtitle">Descubra a palavra secreta!</p>
+            </header>
+            
+            <main class="game-content">
+                <section class="forca-section">
+                    <div id="forca-container">
+                        <img id="forca-img" src="{{ url_for('static', filename='img/forca_6.png') }}" alt="Forca">
+                    </div>
+                </section>
+        
+                <section class="palavra-section">
+                    <div id="palavra-secreta">
+                        {% for letra in letras_corretas %}
+                            <span class="letra-box">{{ letra }}</span>
+                        {% endfor %}
+                    </div>
+                </section>
+        
+                <section class="info-section">
+                    <div class="info-card letras-erradas-card">
+                        <div class="card-header">
+                            <i class="fas fa-times-circle"></i>
+                            <h3>Letras Erradas</h3>
+                        </div>
+                        <div id="letras-erradas">
+                            <p>{{ letras_erradas | join(', ') }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card tentativas-card">
+                        <div class="card-header">
+                            <i class="fas fa-heart"></i>
+                            <h3>Vidas Restantes</h3>
+                        </div>
+                        <div id="tentativas">
+                            <p class="tentativas-numero">{{ tentativas }}</p>
+                        </div>
+                    </div>
+                </section>
+        
+                <section class="input-section">
+                    <div class="input-container">
+                        <div class="input-group">
+                            <input type="text" id="input-letra" maxlength="1" placeholder="Digite uma letra" autofocus>
+                            <button id="btn-adivinhar">
+                                <i class="fas fa-paper-plane"></i>
+                                Tentar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="mensagem" class="mensagem-container"></div>
+                    
+                    <button id="btn-reiniciar" class="btn-reiniciar" style="display: none;">
+                        <i class="fas fa-redo"></i>
+                        Novo Jogo
+                    </button>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
