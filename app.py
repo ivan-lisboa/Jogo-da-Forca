@@ -2,11 +2,9 @@ import random
 from flask import Flask, render_template, request, jsonify, session
 
 app = Flask(__name__)
-# A chave secreta é necessária para usar sessões no Flask.
-# Use uma string aleatória e complexa em um projeto real.
 app.secret_key = 'sua_chave_secreta_aqui'
 
-# Lista de palavras para o jogo
+# Lista de palavras
 palavras = [
     'programacao', 'python', 'desenvolvimento', 'web', 'flask',
     'tecnologia', 'computador', 'algoritmo'
@@ -97,4 +95,5 @@ def reiniciar():
     })
 
 if __name__ == '__main__':
+
     app.run(debug=True)
